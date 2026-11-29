@@ -16,8 +16,9 @@ SET inventory to the player's inventory
 OUTPUT "Enter the item you want to get:"
 INPUT item_command
 
-IF item_command is the same as room_item
-
+IF item_command is already in inventory
+    OUTPUT "You already have that item."
+ELSE IF item_command is the same as room_item
     ADD room_item to inventory
     OUTPUT room_item, "added to inventory."
 ELSE
