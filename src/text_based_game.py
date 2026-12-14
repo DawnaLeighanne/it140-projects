@@ -1,44 +1,114 @@
-"""Project Two starter for the student's text-based adventure game."""
-
-# TODO: Add the full-name comment required by Project Two directions.
-
+# Dawna Wirey
 
 def show_instructions():
-    """Display the game objective and available commands."""
-    # TODO: Print instructions that match your game and commands.
-    pass
+    print("Forgotten Carnival Adventure Game")
+    print("Collect all 6 carnival items before entering the Ringmaster Tent.")
+    print("Move commands: go North, go South, go East, go West")
+    print("Add to Inventory: get item")
+    print()
 
 
 def show_status(current_room, inventory, rooms):
-    """Display the player's current game status."""
-    # TODO: Show the current room.
-    # TODO: Show the current inventory.
-    # TODO: Show the current-room item when one is available.
-    pass
+    print("---------------------------")
+    print("You are in the", current_room)
+    print("Inventory:", inventory)
+
+    if "item" in rooms[current_room]:
+        print("You see a", rooms[current_room]["item"])
+
+    print("---------------------------")
 
 
 def main():
-    """Run the main gameplay loop."""
-    # TODO: Create the full room/item dictionary from your Project One map.
 
-    # TODO: Set the player's starting room.
+    rooms = {
+        'Carnival Entrance': {'North': 'Funhouse', 'East': 'Mirror Maze'},
 
-    # TODO: Create the player's inventory.
+        'Funhouse': {
+            'South': 'Carnival Entrance',
+            'East': 'Fortune Teller Tent',
+            'item': 'Clown Nose'
+        },
 
-    # TODO: Call the instruction function at the appropriate time.
+        'Mirror Maze': {
+            'West': 'Carnival Entrance',
+            'North': 'Abandoned Arcade',
+            'item': 'Magic Mirror Shard'
+        },
 
-    # TODO: Create the gameplay loop.
-    # Within the loop:
-    #   - Show player status.
-    #   - Prompt for the player's next command.
-    #   - Handle valid movement commands.
-    #   - Handle valid get-item commands.
-    #   - Validate invalid commands.
-    #   - Update room/inventory state when appropriate.
-    #   - Detect and display the required winning outcome.
-    #   - Detect and display the required losing outcome.
-    #   - End the loop when the player has won or lost.
-    pass
+        'Fortune Teller Tent': {
+            'West': 'Funhouse',
+            'item': 'Crystal Ball'
+        },
+
+        'Abandoned Arcade': {
+            'South': 'Mirror Maze',
+            'East': 'Broken Carousel',
+            'item': 'Prize Ticket'
+        },
+
+        'Broken Carousel': {
+            'West': 'Abandoned Arcade',
+            'North': 'Ferris Wheel',
+            'item': 'Carousel Horse'
+        },
+
+        'Ferris Wheel': {
+            'South': 'Broken Carousel',
+            'East': 'Ringmaster Tent',
+            'item': 'Golden Key'
+        },
+
+        'Ringmaster Tent': {
+            'West': 'Ferris Wheel',
+            'item': 'Zombie Ringmaster'
+        }
+    }
+
+    current_room = 'Carnival Entrance'
+    inventory = []
+
+    show_instructions()
+
+    while True:
+
+        show_status(current_room, inventory, rooms)
+
+        if current_room == 'Ringmaster Tent':
+            if len(inventory) == 6:
+                print("Congratulations! You collected all items and escaped the Forgotten Carnival!")
+            else:
+                print("GAME OVER! The Zombie Ringmaster caught you!")
+            break
+
+        command = input("Enter your move: ")
+
+        if command.startswith("go "):
+
+            direction = command[3:]
+
+            if direction in rooms[current_room]:
+                current_room = rooms[current_room][direction]
+            else:
+                print("You can't go that way.")
+
+        elif command == "get item":
+]["item"]
+
+                if item != "Zombie Ringmaster" and item not in inventory:
+                    inventory.append(item)
+                    del rooms[current_room]["item"]
+                    print(item, "collected!")
+
+            else:
+                print("There is no item in this room.")
+
+        elif command == "exit":
+            print("Thanks for playing!")
+            break
+
+        else:
+            print("Invalid command.")
 
 
 if __name__ == "__main__":
