@@ -93,15 +93,18 @@ def main():
                 print("You can't go that way.")
 
         elif command == "get item":
-]["item"]
+elif command == "get item":
 
-                if item != "Zombie Ringmaster" and item not in inventory:
-                    inventory.append(item)
-                    del rooms[current_room]["item"]
-                    print(item, "collected!")
+    if "item" in rooms[current_room]:
+        item = rooms[current_room]["item"]
 
-            else:
-                print("There is no item in this room.")
+        if item != "Zombie Ringmaster" and item not in inventory:
+            inventory.append(item)
+            del rooms[current_room]["item"]
+            print(item, "collected!")
+
+    else:
+        print("There is no item in this room.")
 
         elif command == "exit":
             print("Thanks for playing!")
